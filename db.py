@@ -2,11 +2,11 @@ import mysql.connector
 
 def koneksi():
     return mysql.connector.connect(
-        host="localhost",
+        host="autorack.proxy.rlwy.net",
         user="root",
-        password="",
-        database="survey_db",
-        port=3306
+        password="cdfwCeqyTmFtzsHBVnGENqUcwVstcQAm",
+        database="railway",
+        port=48303
     )
 
 def tambah_data(nama, sekolah, kelas, komentar, sentimen):
@@ -26,3 +26,20 @@ def ambil_data():
     cursor = conn.cursor()
     cursor.execute("SELECT * FROM komentar")
     return cursor.fetchall()
+
+conn = koneksi()
+cursor = conn.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS komentar (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(100),
+    sekolah VARCHAR(100),
+    kelas VARCHAR(10),
+    komentar TEXT,
+    sentimen VARCHAR(20),
+    tanggal TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)
+""")
+
+conn.commit()
